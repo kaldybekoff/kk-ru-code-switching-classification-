@@ -16,14 +16,14 @@ from src.eval.sprint5 import (CLFS, DATA, LABELS, REPS, ROOT, compare_review, ma
 from src.annotate.xlmr_silver import MODEL, MODEL_REVISION, OUT as SILVER_PREDICTIONS
 from src.preprocess.density import Density
 
-WORK = ROOT / "data/interim/human_review"
-HUMAN = WORK / "reviewer_A.csv"
+WORK = DATA / "human_review"
+HUMAN = WORK / "annotations.csv"
 TEST = WORK / "holdout.csv"
 PREDICTIONS = WORK / "predictions.csv"
-OUTPUT = ROOT / "reports/sprint5_human_review_ru.md"
-AI = DATA / "validation_ai_review.csv"
-AI_TEST = DATA / "corpus_ai_review_test.csv"
-AI_PREDICTIONS = DATA / "predictions_sprint5_grouped_ai_review.csv"
+OUTPUT = ROOT / "reports/sprint5_human_review.md"
+AI = DATA / "auxiliary_review/annotations.csv"
+AI_TEST = DATA / "auxiliary_review/holdout.csv"
+AI_PREDICTIONS = DATA / "auxiliary_review/predictions.csv"
 TRAIN = DATA / "corpus_silver_train.csv"
 MANIFEST = ROOT / "data/interim/batches/manifest.csv"
 ANNOTATIONS = [*LABELS, "skip"]
@@ -74,14 +74,15 @@ def holdout(human, ai):
             raise ValueError(f"Human review intersects training for {cid}")
         output[cid] = {"comment_id": cid, "text": row["text"], "sentiment": row["sentiment"],
                        "video_id": source["video_id"], "density": bucket,
-                       "n_tokens": source["n_tokens"]}
+                       "n_tokens": source["n_tokens"], "label_source": "human",
+                       "annotator_id": "reviewer_A"}
     if not output:
         raise ValueError("No comments with usable human labels")
     return output
 
 
-def signatures(items):
-    return {cid: (r["sentiment"], r["density"], "blind_ai_review", r["video_id"], int(r["n_tokens"]))
+def signatures(items, protocol="human_review"):
+    return {cid: (r["sentiment"], r["density"], protocol, r["video_id"], int(r["n_tokens"]))
             for cid, r in items.items()}
 
 
@@ -105,7 +106,7 @@ def teacher_agreement(human):
 def compare(human, ai, rows, draws):
     frozen = index(load_labeled(AI_TEST))
     y, _, videos, predictions, _ = read_grid(PREDICTIONS, signatures(rows))
-    ai_y, _, _, ai_predictions, _ = read_grid(AI_PREDICTIONS, signatures(frozen))
+    ai_y, _, _, ai_predictions, _ = read_grid(AI_PREDICTIONS, signatures(frozen, "blind_ai_review"))
     shared = rows.keys() & frozen.keys()
     common_human = [cid in shared for cid in sorted(rows)]
     common_ai = [cid in shared for cid in sorted(frozen)]
@@ -122,42 +123,42 @@ def compare(human, ai, rows, draws):
     counts = Counter(human_all)
     teacher_matches, teacher_n, teacher_kappa = teacher_agreement(human)
     lines = [
-        "# Спринт 5. Проверка по человеческой разметке", "",
-        f"Один человек оценил тональность {len(human)} комментариев вслепую. "
-        f"Положительных — {counts['pos']}, отрицательных — {counts['neg']}, "
-        f"нейтральных — {counts['neu']}, пропущенных — {counts['skip']}. "
-        f"В проверку моделей вошли {len(y)} комментариев с {len(set(videos))} видео.", "",
-        f"Все системы обучались на исходных {len(load_labeled(TRAIN))} комментариях с ИИ-метками. "
-        f"Для {len(rows) - len(shared)} комментариев, которые ИИ ранее пропустил, "
-        "предсказания восстановлены с прежними параметрами и обучающими данными. "
-        "На общей выборке все предсказания совпали с сохранёнными.", "",
-        "## Согласие человека и ИИ", "",
-        f"На всех комментариях, включая `skip`, совпали {matches} из {len(human)} меток "
-        f"(κ Коэна = {cohen_kappa_score(human_all, ai_all, labels=ANNOTATIONS):.3f}). "
-        f"На комментариях с валидной оценкой у обоих разметчиков совпали "
-        f"{common_matches} из {len(shared)} меток "
+        "# Sprint 5. Human annotation evaluation", "",
+        f"One person blindly annotated sentiment for {len(human)} comments. "
+        f"Positive: {counts['pos']}, negative: {counts['neg']}, "
+        f"neutral: {counts['neu']}, skipped: {counts['skip']}. "
+        f"Model evaluation includes {len(y)} comments from {len(set(videos))} videos.", "",
+        f"All systems were trained on the original {len(load_labeled(TRAIN))} comments with automatic labels. "
+        f"For {len(rows) - len(shared)} comments previously skipped by the automated reviewer, "
+        "predictions were reconstructed using the same settings and training data. "
+        "On the shared subset, every prediction matched the saved version.", "",
+        "## Human–automated-review agreement", "",
+        f"Across all comments, including `skip`, agreement was {matches} of {len(human)} labels "
+        f"(Cohen's κ = {cohen_kappa_score(human_all, ai_all, labels=ANNOTATIONS):.3f}). "
+        f"For comments with usable labels from both sources, agreement was "
+        f"{common_matches} of {len(shared)} labels "
         f"(κ = {cohen_kappa_score(y_shared, ai_shared, labels=LABELS):.3f}).", "",
-        "| Человек / ИИ | pos | neg | neu | skip |", "|---|---:|---:|---:|---:|",
+        "| Human / automated review | pos | neg | neu | skip |", "|---|---:|---:|---:|---:|",
     ]
     for label, values in zip(ANNOTATIONS, confusion_matrix(human_all, ai_all, labels=ANNOTATIONS)):
         lines.append(f"| {label} | " + " | ".join(map(str, values)) + " |")
     lines += [
         "",
-        f"Модель Cardiff, которая дала обучающие метки, совпала с человеком в "
-        f"{teacher_matches} из {teacher_n} комментариев (κ = {teacher_kappa:.3f}). "
-        "В этом сравнении учитываются комментарии, которым человек присвоил "
-        "один из трёх классов тональности.",
+        f"The Cardiff model that supplied the training labels agreed with the human on "
+        f"{teacher_matches} of {teacher_n} comments (κ = {teacher_kappa:.3f}). "
+        "This comparison includes comments that received "
+        "one of the three human sentiment labels.",
     ]
 
     majority_label, majority_count = Counter(y).most_common(1)[0]
     lines += [
-        "", "## Метрики восьми систем", "",
-        f"Macro-F1 на общей выборке из {len(shared)} комментариев сравнивает один и тот же "
-        "набор предсказаний при двух источниках проверочных меток. "
-        f"Для ориентира постоянная метка `{majority_label}` даёт accuracy "
-        f"{majority_count / len(y):.3f} на {len(y)} человеческих оценках.", "",
-        "| Представление | Классификатор | Macro-F1, человек, все | Accuracy, человек, все | "
-        "Macro-F1, человек, общая | Macro-F1, ИИ, общая |",
+        "", "## Metrics for the eight systems", "",
+        f"Macro-F1 on the shared subset of {len(shared)} comments compares the same "
+        "predictions under two sources of reference labels. "
+        f"As a reference, a constant label `{majority_label}` gives accuracy "
+        f"{majority_count / len(y):.3f} on {len(y)} human annotations.", "",
+        "| Representation | Classifier | Human macro-F1, all | Human accuracy, all | "
+        "Human macro-F1, shared | Automated-review macro-F1, shared |",
         "|---|---|---:|---:|---:|---:|",
     ]
     for rep in REPS:
@@ -169,11 +170,11 @@ def compare(human, ai, rows, draws):
                          f"{macro(ai_shared, common):.3f} |")
 
     lines += [""] + compare_review(y, videos, predictions, draws, 2026,
-                                   title="Парные сравнения по человеческим меткам")
+                                   title="Paired comparisons using human labels")
     lines += [
-        "Протокол проверки использует оценки одного человека и сравнение с ИИ-метками.", "",
-        "## Метрики по классам", "",
-        "| Представление | Классификатор | Класс | n | Precision | Recall | F1 |",
+        "The evaluation uses one human annotator and a comparison with automatic labels.", "",
+        "## Per-class metrics", "",
+        "| Representation | Classifier | Class | n | Precision | Recall | F1 |",
         "|---|---|---|---:|---:|---:|---:|",
     ]
     for (rep, clf), pred in predictions.items():
@@ -182,14 +183,14 @@ def compare(human, ai, rows, draws):
             lines.append(f"| {rep} | {clf} | {label} | {count} | {precision:.3f} | "
                          f"{recall:.3f} | {score:.3f} |")
     lines += [
-        "", "## Воспроизведение", "",
-        "Запустите из корня проекта в PowerShell с заполненным `reviewer_A.csv`.", "",
+        "", "## Reproduction", "",
+        "Run from the repository root in PowerShell with the completed `data/labeled/human_review/annotations.csv`.", "",
         "```powershell",
         "$env:PYTHONHASHSEED = '2026'",
         "python -m src.eval.human_review --prepare",
         "python -m src.models.run_review_holdout --fasttext-training-videos "
         "--reps tfidf_word tfidf_char fasttext xlmr --clf logreg svm "
-        "--test data/interim/human_review/holdout.csv --out data/interim/human_review/predictions.csv",
+        "--test data/labeled/human_review/holdout.csv --out data/labeled/human_review/predictions.csv",
         "python -m src.eval.human_review",
         "```", "",
     ]

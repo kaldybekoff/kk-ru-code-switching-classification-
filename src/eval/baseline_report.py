@@ -33,8 +33,8 @@ def render(path, protocol="cv", title="Sprint 3 baseline results", counts_path=N
         rows = list(csv.DictReader(f))
     if not rows:
         raise ValueError("No predictions")
-    if counts_path is None and Path(path).name in (
-            "predictions_sprint5_grouped_ai_review.csv", "predictions_sprint5_grouped_silver_cv.csv"):
+    if counts_path is None and (Path(path).name == "predictions_sprint5_grouped_silver_cv.csv"
+                               or Path(path).parent.name in ("human_review", "auxiliary_review")):
         counts_path = COUNTS
     density_groups = load_groups(counts_path) if counts_path is not None else None
     required = {"comment_id", "gold", "pred", "density", "representation",
@@ -68,6 +68,13 @@ def render(path, protocol="cv", title="Sprint 3 baseline results", counts_path=N
                  "human-gold accuracy or human inter-annotator agreement. "
                  "An alternate annotation model was inspected on this review "
                  "before final model selection, so these scores are exploratory.")
+    elif protocol in ("human_review", "human_v2"):
+        if {r['fold'] for r in rows} != {protocol}:
+            raise ValueError(f"Human review report requires {protocol} predictions")
+        scope = (f"Video-disjoint human review: **{len(reference)} comments**, annotated "
+                 "by one person. " + ("Training uses human labels. " if protocol == 'human_v2'
+                                       else "Training uses automatic silver labels. ") +
+                 "This is a single-annotator evaluation.")
     else:
         raise ValueError(f"Unknown protocol: {protocol}")
     lines = [f"# {title}", "",
@@ -101,7 +108,7 @@ def render(path, protocol="cv", title="Sprint 3 baseline results", counts_path=N
         lines += [
                   "| Density | n | Accuracy | Macro F1 |", "|---|---:|---:|---:|"]
         for density in DENSITY:
-            subset = [r for r in items if (density_groups[r["comment_id"]]
+            subset = [r for r in items if (density_groups.get(r["comment_id"], "")
                       if density_groups is not None else r["density"]) == density]
             if not subset:
                 lines.append(f"| {density} | 0 | n/a | n/a |")
@@ -115,7 +122,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--pred", type=Path, default=PRED)
     p.add_argument("--out", type=Path, default=OUT)
-    p.add_argument("--protocol", choices=["cv", "blind_ai_review"], default="cv")
+    p.add_argument("--protocol", choices=["cv", "human_review", "human_v2", "blind_ai_review"], default="cv")
     p.add_argument("--title", default="Sprint 3 baseline results")
     p.add_argument("--density-counts", type=Path, help="use eligible groups from frozen kk/ru word counts")
     args = p.parse_args()

@@ -1,0 +1,10 @@
+{
+  "version": "human_v2",
+  "protocol": "human_v2",
+  "directory": "data/labeled/human_v2",
+  "best_observed": {
+    "representation": "fasttext",
+    "classifier": "logreg",
+    "macro_f1": 0.5827291482463897
+  }
+}

@@ -135,7 +135,9 @@ def main():
 
     # ---- H1: overall ---------------------------------------------------------
     section("Overall (H1)", w)
-    protocol = "blind AI review" if {r["fold"] for r in by_rep[reps[0]].values()} == {"blind_ai_review"} else "cross-validated"
+    folds = {r["fold"] for r in by_rep[reps[0]].values()}
+    protocol = ({"human_review": "human review", "human_v2": "human v2 holdout", "blind_ai_review": "auxiliary automated review"}
+                .get(next(iter(folds)), "cross-validated") if len(folds) == 1 else "cross-validated")
     w(f"Macro-F1 over the {protocol} predictions. Accuracy is shown only "
       "next to the majority-class floor it has to beat.")
     w("")

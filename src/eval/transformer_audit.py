@@ -13,7 +13,7 @@ from src.models.run_cv import validate_inputs
 
 ROOT = Path(__file__).resolve().parents[2]
 TRAIN = ROOT / "data/labeled/corpus_silver_train.csv"
-TEST = ROOT / "data/labeled/corpus_ai_review_test.csv"
+TEST = ROOT / "data/labeled/auxiliary_review/holdout.csv"
 FOLDS = ROOT / "data/labeled/folds_silver.json"
 OUT = ROOT / "reports/sprint4_corpus_audit.md"
 

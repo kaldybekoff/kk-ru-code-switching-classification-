@@ -2,7 +2,7 @@
 
     python -m src.annotate.cli data/interim/batches/enriched_01.csv
     python -m src.annotate.cli data/interim/pilot_100_pass1.csv
-    python -m src.annotate.cli --sentiment-only data/interim/human_review/reviewer_A.csv
+    python -m src.annotate.cli --sentiment-only data/labeled/human_review/annotations.csv
 
 Reads and writes the same CSV format as the Excel workflow, so the two are
 interchangeable - start in Excel, finish here, or the other way round. Already

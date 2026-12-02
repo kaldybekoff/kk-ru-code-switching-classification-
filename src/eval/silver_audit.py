@@ -15,7 +15,7 @@ from src.eval.kappa import kappa
 
 ROOT = Path(__file__).resolve().parents[2]
 PRED = ROOT / "data" / "interim" / "silver_predictions.jsonl"
-REVIEW = ROOT / "data" / "labeled" / "validation_ai_review.csv"
+REVIEW = ROOT / "data" / "labeled" / "auxiliary_review/annotations.csv"
 OUT = ROOT / "reports" / "sprint3_silver_audit.md"
 LABELS = ("pos", "neg", "neu", "skip")
 

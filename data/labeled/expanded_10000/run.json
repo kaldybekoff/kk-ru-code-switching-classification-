@@ -1,0 +1,92 @@
+{
+  "count": 10000,
+  "seed": 2026,
+  "model_id": "human_v2_fasttext_logreg_debdbfa237ef",
+  "trained_manual_n": 735,
+  "excluded_manual_ids": 1000,
+  "eligible_pool_n": 31575,
+  "selected_videos": 147,
+  "excluded_test_videos": 49,
+  "holdout": {
+    "n": 245,
+    "accuracy": 0.5918367346938775,
+    "macro_precision": 0.5949233716475096,
+    "macro_recall": 0.5969744102125673,
+    "macro_f1": 0.5827291482463897
+  },
+  "confidence_checks": [
+    {
+      "threshold": 0.5,
+      "n": 109,
+      "accuracy": 0.7798165137614679
+    },
+    {
+      "threshold": 0.6,
+      "n": 44,
+      "accuracy": 0.9090909090909091
+    },
+    {
+      "threshold": 0.7,
+      "n": 26,
+      "accuracy": 0.9615384615384616
+    },
+    {
+      "threshold": 0.8,
+      "n": 10,
+      "accuracy": 1.0
+    },
+    {
+      "threshold": 0.9,
+      "n": 4,
+      "accuracy": 1.0
+    }
+  ],
+  "uncalibrated_probabilities": true,
+  "sentiment": {
+    "neu": 2742,
+    "pos": 4298,
+    "neg": 2960
+  },
+  "density": {
+    "mono": 7678,
+    "low": 1704,
+    "med": 552,
+    "high": 55,
+    "": 11
+  },
+  "density_eligible_n": 8071,
+  "model_agreement_n": 6780,
+  "low_confidence_n": 7217,
+  "suggested_review_n": 7434,
+  "inputs_sha256": {
+    "data/labeled/human_v2/annotations.csv": "c935c8fb0a21dca99d0d901777dbcb27d41ac3e72050d2c1997a9affb39cbcd6",
+    "data/labeled/human_v2/corpus.csv": "03a042676e03f58a1a03eeacba517bf5f8ba8742b4115f862095d56a3c18a61a",
+    "data/labeled/human_v2/train.csv": "debdbfa237efa305b6853294863ab750b8edf198a359b1bc017e5f2df1cb9e89",
+    "data/labeled/human_v2/holdout.csv": "74423e4d1cef85464f6ca1e2c187caada29cf2e1662a91d611115fcc49438955",
+    "data/labeled/human_v2/folds.json": "1af26d8a049cc55543f04aced3e420a74a8c88e1a5c4a9324c7492ad62d7390d",
+    "data/labeled/human_v2/density_word_counts.csv": "8633e79d856cac7f84a1fe57d6099366323a4189feff91d93ee3a046a605df91",
+    "data/labeled/human_v2/predictions.csv": "902537a639b83999cede242d0130a3c19ba0cd6d91ea67d8ceb89b756e097b01",
+    "data/labeled/human_v2/predictions_cv.csv": "97150aa9f7865e56a0a3e80664c09259de29f6a6ad96ad0421efe3d14b817240",
+    "data/labeled/human_v2/experiment.json": "46c6c857f88133c0733ba551aeeb84872444e83a900e22653d2b3ea6678132c0",
+    "data/interim/corpus_clean.jsonl": "bfdda799065d86b957acd224db2b296ac7e70308bd2c88ebb1177f0472307d83",
+    "data/interim/batches/manifest.csv": "224000aa1bd718aab99803723082e8a5872d4e3c8e476ef884a6c6196aef7481",
+    "src/annotate/expand.py": "c3984de1abd6a2a1b702fa24717eb2beec6cf113a31da6e7e1e76126685f9375",
+    "src/features/representations.py": "cb71207ad6eb38444502c09099e823a34453ee13f8f3ac070bc037949f2f7dc0",
+    "src/models/run_cv.py": "59bf1bccdeaea99d47039ed48028484d3f326097d051fc77dd003a0947d439b4"
+  },
+  "outputs_sha256": {
+    "annotations.csv": "246ba9450db59479b427cb5cff67a8672dc3ce05b7f107e2c396b6c763df445b",
+    "combined_with_manual.csv": "bb0cbb4acaa6b39511fa35c4d111a386864816e04b3b42a510f70a531e5385d7",
+    "review_priorities.csv": "1b01cc9d1c99569ad21162e333d0193226c2b73571028843080a5417df2dc6c4"
+  },
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "gensim": "4.4.0"
+  },
+  "selection": "Uniform seeded sample, training videos only; excludes manual IDs and equivalent texts",
+  "purpose": "Automatic pseudo-label extension, not human gold and not a new performance evaluation",
+  "representation": "gensim FastText, dim=100, epochs=10, workers=1, seed=2026, training-video texts only",
+  "classifier": "LogisticRegression(C=1, class_weight=balanced, max_iter=2000, random_state=2026)"
+}

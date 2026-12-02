@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 PRED = ROOT / "data" / "interim" / "silver_predictions.jsonl"
 OUT = ROOT / "data" / "labeled" / "corpus_silver.csv"
 TRAIN = ROOT / "data" / "labeled" / "corpus_silver_train.csv"
-TEST = ROOT / "data" / "labeled" / "corpus_ai_review_test.csv"
-REVIEW = ROOT / "data" / "labeled" / "validation_ai_review.csv"
+TEST = ROOT / "data" / "labeled" / "auxiliary_review/holdout.csv"
+REVIEW = ROOT / "data" / "labeled" / "auxiliary_review/annotations.csv"
 BLIND = ROOT / "data" / "interim" / "validation_subset_blind.csv"
 
 

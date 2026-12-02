@@ -1,14 +1,14 @@
 """Build paste-ready LLM annotation prompts from the batch CSVs.
 
-    python -m src.annotate.llm_batches
-    python -m src.annotate.llm_batches --per-prompt 40 --only enriched_01
+    python -m src.legacy.llm_batches
+    python -m src.legacy.llm_batches --per-prompt 40 --only enriched_01
 
 Writes data/interim/llm/prompt_XX.txt - each one a complete, self-contained
 prompt: the sentiment rules from annotation/guideline.md, then N comments, then
 a strict JSON output contract. Paste one into the model, paste the JSON reply
 into data/interim/llm/reply_XX.json, then run:
 
-    python -m src.annotate.llm_ingest
+    python -m src.legacy.llm_ingest
 
 ## What the model is and is not asked for
 
@@ -41,68 +41,60 @@ BATCHES = ROOT / "data" / "interim" / "batches"
 OUTDIR = ROOT / "data" / "interim" / "llm"
 
 INSTRUCTIONS = """\
-Ты размечаешь тональность комментариев YouTube для научного корпуса
-казахско-русского code-switching (Academic Beta Career 2026).
+You are labeling YouTube comment sentiment for a research corpus of
+Kazakh–Russian code-switching (Academic Beta Career 2026).
 
-Комментарии смешивают казахский и русский, часто в одном предложении, с
-неформальной орфографией и пропущенными казахскими буквами (ә ғ қ ң ө ұ ү һ і).
-Размечай СМЫСЛ, а не язык.
+Comments mix Kazakh and Russian, often within one sentence, with informal spelling
+and omitted Kazakh-specific letters (ә ғ қ ң ө ұ ү һ і). Label MEANING, not language.
 
-## Метка 1 — sentiment
+## Label 1 — sentiment
 
-  pos   похвала, благодарность, восхищение, поддержка, симпатия
-  neg   критика, злость, насмешка, оскорбление, разочарование, отвращение
-  neu   вопросы, фактические утверждения, ремарки без оценочной окраски
-  skip  спам/самореклама, голая ссылка, нечитаемый текст, один символ,
-        текст не на казахском и не на русском, только тайм-код
+  pos   praise, thanks, admiration, support, affection
+  neg   criticism, anger, mockery, insult, disappointment, disgust
+  neu   questions, factual statements, remarks without an evaluative stance
+  skip  spam/self-promotion, bare link, unintelligible text, a single character,
+        text in neither Kazakh nor Russian, timestamp only
 
-Правила:
-1. Оценивай тональность САМОГО комментария, а не темы. Ровное упоминание
-   тяжёлой темы — это neu, а не neg.
-2. Мишень не важна: негатив к ведущему, гостю, другому комментатору или
-   стране — всё neg.
-3. Эмодзи считаются наравне с текстом: "Керемет 🔥🔥🔥" = pos,
-   "Ведущий 🤡" = neg.
-4. Сарказм размечай по ПОДРАЗУМЕВАЕМОМУ смыслу. Если ирония не
-   восстанавливается уверенно — neu.
-5. Смешанная тональность: бери доминирующую часть. Если действительно
-   сбалансировано — neu.
-6. Религиозные формулы ("Аллаға шүкір", "Иншалла") — pos, если поддерживают
-   содержание, иначе neu.
-7. Сочувствие человеку без оценки чего-либо — neu.
-8. Когда искренне колеблешься между двумя метками — ставь neu. Это значение
-   по умолчанию.
+Rules:
+1. Judge the comment's OWN sentiment rather than the topic. A flat mention of a
+   difficult topic is neu, not neg.
+2. The target does not matter: negativity toward the host, guest, another commenter
+   or country is still neg.
+3. Emoji count alongside text: "Керемет 🔥🔥🔥" = pos, "Ведущий 🤡" = neg.
+4. Label sarcasm by its INTENDED meaning. If the irony cannot be recovered confidently, use neu.
+5. For mixed sentiment, use the dominant part; if balanced, use neu.
+6. Religious formulas ("Аллаға шүкір", "Иншалла") are pos when supporting the content, otherwise neu.
+7. Sympathy without an evaluation is neu.
+8. When torn between two labels, prefer neu as the default.
 
-## Метка 2 — base_lang
+## Label 2 — base_lang
 
-Язык, дающий БОЛЬШИНСТВО значимых токенов: kk (казахский) или ru (русский).
-Имена собственные и заимствования, общие для обоих языков (интернет, видео,
-телефон), не считаются. Если skip — оставь пустой строкой "".
+The language supplying the MAJORITY of meaningful tokens: kk (Kazakh) or ru (Russian).
+Do not count proper names or borrowings shared by both languages (интернет, видео,
+телефон). For skip, leave the empty string "".
 
-## Метка 3 — confidence
+## Label 3 — confidence
 
-  high  правило применяется однозначно
-  low   ты колебался, текст неоднозначен, сарказм неясен, смысл размыт
+  high  the rule applies unambiguously
+  low   uncertainty, ambiguous wording, unclear sarcasm or meaning
 
-Ставь low честно. Эти строки уходят человеку на аудит, поэтому занижение
-уверенности ничего не ломает, а завышение — ломает.
+Report low confidence honestly. These rows are flagged for audit.
 
-## Метка 4 — note
+## Label 4 — note
 
-Если confidence = low, напиши 3-8 слов почему. Иначе пустая строка "".
+For confidence = low, explain the reason in 3–8 English words. Otherwise use "".
 
-## Формат ответа
+## Response format
 
-Верни ТОЛЬКО валидный JSON-массив, без markdown-обёртки, без пояснений.
-Ровно один объект на каждый входной комментарий, в том же порядке:
+Return ONLY a valid JSON array, without Markdown or explanation.
+Return exactly one object per input comment in the same order:
 
 [
   {"id": "<id>", "sentiment": "pos", "base_lang": "kk", "confidence": "high", "note": ""},
-  {"id": "<id>", "sentiment": "skip", "base_lang": "", "confidence": "high", "note": ""},
-  {"id": "<id>", "sentiment": "neu", "base_lang": "ru", "confidence": "low", "note": "сарказм неясен"}
+  {"id": "<id>", "sentiment": "neu", "base_lang": "ru", "confidence": "low", "note": "unclear sarcasm"}
 ]
 
-Никаких других полей. Не пропускай и не объединяй строки.
+No other fields. Do not omit or merge rows.
 """
 
 
@@ -152,14 +144,14 @@ def main():
         n_prompts += 1
         name = "prompt_{:02d}".format(n_prompts)
 
-        body = ["", "## Комментарии ({} штук)".format(len(chunk)), ""]
+        body = ["", "## Comments ({} items)".format(len(chunk)), ""]
         for c in chunk:
             # One line per comment; newlines inside a comment would break the
             # visual boundary between items when pasted.
             flat = " ".join(c["text"].split())
             body.append('{{"id": "{}", "text": {}}}'.format(
                 c["id"], json.dumps(flat, ensure_ascii=False)))
-        body += ["", "Верни JSON-массив из ровно {} объектов.".format(len(chunk))]
+        body += ["", "Return a JSON array with exactly {} objects.".format(len(chunk))]
 
         (OUTDIR / (name + ".txt")).write_text(
             INSTRUCTIONS + "\n".join(body) + "\n", encoding="utf-8")
@@ -180,7 +172,7 @@ def main():
           4. repeat for prompt_02, prompt_03, ...
 
         Then:
-          python -m src.annotate.llm_ingest
+          python -m src.legacy.llm_ingest
 
         Density is NOT asked for here and must not be added by hand from the
         model - it is computed by src/preprocess/density.py. See this module's

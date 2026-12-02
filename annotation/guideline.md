@@ -1,10 +1,13 @@
 # Annotation Guideline v0.3
 
 Kazakh–Russian code-switched YouTube comments
-The original human pilot has six filled sentiments in pass one and zero in pass two.
-For the week 10 AI route, Cardiff labels sentiment at comment level. The deterministic
-metric estimates word languages and groups comments. The blind AI review is a separate
-comparison.
+The current human_v2 corpus has 1,000 sentiment decisions by the user:
+the original 100 and a completed blind queue of 900. All model training and test
+targets in human_v2 are human labels. Nineteen skips and one pre-existing technical
+exclusion remain outside modeling (980 usable rows). A second human annotator is
+not required by the agreed protocol; human-human agreement was not measured.
+The historical Cardiff predictions are retained for provenance and are not used
+as current training targets. Word languages and density remain automatic measures.
 
 Every comment gets **two independent labels**: a sentiment label (axis 1) and a
 code-switch density label (axis 2). They are annotated at the same time but must

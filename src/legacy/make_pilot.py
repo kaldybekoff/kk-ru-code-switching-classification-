@@ -1,6 +1,6 @@
 """Turn raw JSONL comments into a clean, anonymized pilot batch for annotation.
 
-    python -m src.preprocess.make_pilot --n 100
+    python -m src.legacy.make_pilot --n 100
 
 Produces two files in data/interim/:
   pilot_<n>.csv        - the batch (comment_id, text)

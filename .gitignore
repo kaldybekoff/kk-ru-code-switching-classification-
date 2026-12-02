@@ -1,34 +1,33 @@
-# Keep new top-level working files private unless listed below.
-/[!.]*
-!/requirements.txt
+# Publish research code and selected deliverables; keep inputs and builds private.
+/*
+!/.gitignore
+!/.gitattributes
+!/.env.example
+!/README.md
+!/PROJECT_PLAN.md
+!/requirements*.txt
 !/src/
 !/tests/
 !/data/
 !/annotation/
 !/docs/
 !/reports/
-
-# Source and tests
-/src/**
-!/src/**/
-!/src/**/*.py
-/tests/**
-!/tests/**/
-!/tests/**/*.py
-
-# Public technical documentation
-*.md
-!/.github/README.md
+!/notebooks/
+!/.github/
 /annotation/*
-!/annotation/guideline.md
+!/annotation/*.md
 /docs/*
-!/docs/sampling_design.md
-
-# Keep an output directory for scripts that write reports.
+!/docs/*.md
 /reports/*
 !/reports/.gitkeep
-
-# Inputs for collection, training and reproducible evaluation
+!/reports/*.md
+!/reports/embedding_pca.png
+!/reports/figures/
+!/reports/tables/
+!/reports/history/
+/notebooks/*
+!/notebooks/*.ipynb
+!/notebooks/README.md
 /data/*
 !/data/sources.csv
 !/data/videos.csv
@@ -40,16 +39,20 @@
 /data/interim/*
 !/data/interim/.gitkeep
 /data/labeled/*
+!/data/labeled/README.md
+!/data/labeled/project_annotations.csv
+!/data/labeled/annotation_predictions.jsonl
+!/data/labeled/.gitkeep
 !/data/labeled/corpus_silver.csv
 !/data/labeled/corpus_silver_train.csv
-!/data/labeled/corpus_ai_review_test.csv
-!/data/labeled/validation_ai_review.csv
 !/data/labeled/folds_silver.json
 !/data/labeled/density_word_counts.csv
-!/data/labeled/predictions_sprint5_grouped_ai_review.csv
 !/data/labeled/predictions_sprint5_grouped_silver_cv.csv
-
-# Local credentials, environments and caches
+!/data/labeled/human_review/
+!/data/labeled/human_v2/
+!/data/labeled/expanded_10000/
+!/data/labeled/active_experiment.json
+!/data/labeled/auxiliary_review/
 .env
 .env.*
 !/.env.example

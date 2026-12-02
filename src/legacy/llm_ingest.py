@@ -1,8 +1,8 @@
 """Read the model's JSON replies back into the batch CSVs, and build the audit
 queue the sprint plan requires.
 
-    python -m src.annotate.llm_ingest
-    python -m src.annotate.llm_ingest --dry-run
+    python -m src.legacy.llm_ingest
+    python -m src.legacy.llm_ingest --dry-run
 
 Reads data/interim/llm/reply_*.json, checks each one against the prompt it
 answers, and writes `sentiment` / `base_lang` / `notes` into the matching rows

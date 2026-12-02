@@ -36,6 +36,11 @@ from src.preprocess.textnorm import utf8_stdout
 ROOT = Path(__file__).resolve().parents[2]
 LABELED = ROOT / "data" / "labeled" / "corpus_labeled.csv"
 FOLDS = ROOT / "data" / "labeled" / "folds.json"
+if (ROOT / 'data/labeled/active_experiment.json').exists():
+    active = json.loads((ROOT / 'data/labeled/active_experiment.json').read_text(encoding='utf-8'))
+    if active['version'] == 'human_v2':
+        LABELED = ROOT / 'data/labeled/human_v2/corpus.csv'
+        FOLDS = ROOT / 'data/labeled/human_v2/folds.json'
 
 
 def load_labeled(path=LABELED):

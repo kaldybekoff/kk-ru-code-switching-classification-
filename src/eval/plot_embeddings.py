@@ -7,14 +7,15 @@ import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
 
 from src.eval.density_groups import COUNTS, load_groups
-from src.eval.human_review import holdout, references
+from src.eval.presentation import load_experiment
 from src.eval.sprint5 import ROOT
 from src.features.representations import TransformerDoc
 
 
 def main():
-    rows = holdout(*references())
-    groups = load_groups(COUNTS)
+    experiment = load_experiment()
+    rows = experiment['test']
+    groups = load_groups(experiment['counts_path'])
     ids = [cid for cid in sorted(rows) if groups.get(cid)]
     embeddings = TransformerDoc().fit().transform([rows[cid]["text"] for cid in ids])
     pca = PCA(n_components=2, svd_solver="full")

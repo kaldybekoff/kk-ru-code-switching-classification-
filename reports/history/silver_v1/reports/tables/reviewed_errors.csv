@@ -1,0 +1,13 @@
+﻿case,human,prediction,error_type,observation
+2,pos,neg,Negation and contrast,The author describes tears as courage. The wording includes 'не слабость' (not weakness).
+6,pos,neu,Language mixing,The author praises the ad-free podcast. The phrase 'тыңдауға кайф' conveys enjoyment.
+9,neu,neg,Informal punctuation,A question about buying clothes ends with '?!' and a Kazakh form of address.
+13,pos,neu,Quotation and ambiguity,The author quotes a statement about Kazakhs; the attitude is mainly conveyed by context.
+17,neg,neu,Informal spelling,Criticism of the host contains elongated vowels in 'бәлеее' and 'қайтааа'.
+21,pos,neu,Language-scope boundary,The words are mostly Uzbek. This is one of the rows previously skipped by Codex.
+26,pos,neg,Slang,The slang word 'ЖЁСТКООО' and laughter accompany clear praise.
+48,neu,pos,Mixed sentiment,A compliment about appearance appears alongside criticism of makeup in this episode.
+51,pos,neg,Emoji and context,Tears and a broken-heart emoji accompany 'так мило' (so sweet).
+60,neg,neu,Mixing and morphology,The criticism embeds the Russian verb 'хайповать' in a Kazakh construction.
+87,pos,neg,Short text,"In five words the author calls someone easygoing and comfortable to be around, adding 😍."
+89,pos,neg,Short text and spelling variation,A Kazakh wish for happiness omits distinctive Kazakh letters.

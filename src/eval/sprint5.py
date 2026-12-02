@@ -134,7 +134,8 @@ def score_table(y, density, pred, lengths, title):
     return lines
 
 
-def compare_review(y, video, pred, draws, seed, title="Paired comparisons on the blind AI review"):
+def paired_tests(y, video, pred, draws=10000, seed=2026):
+    """Return the prespecified 16 paired tests as structured records."""
     groups = video_indices(video)
     pairs = []
     for clf in CLFS:
@@ -149,6 +150,15 @@ def compare_review(y, video, pred, draws, seed, title="Paired comparisons on the
         n01, n10, p_mc = mcnemar(a == y, b == y)
         tests.append((left, right, delta, lo, hi, p_swap, n01, n10, p_mc))
     adjusted = holm([t[5] for t in tests])
+    return [dict(first="+".join(t[0]), second="+".join(t[1]), delta=t[2],
+                 ci_low=float(t[3]), ci_high=float(t[4]), p_permutation=t[5],
+                 p_holm=float(adj), n01=t[6], n10=t[7], p_mcnemar=t[8])
+            for t, adj in zip(tests, adjusted)]
+
+
+def compare_review(y, video, pred, draws, seed, title="Paired comparisons on the blind AI review"):
+    tests = paired_tests(y, video, pred, draws, seed)
+    groups = video_indices(video)
     lines = [f"### {title}", "",
              f"{len(y)} comments in {len(groups)} videos. Difference is first system minus second. "
              f"95% percentile intervals resample videos ({draws} draws; seed {seed}). "
@@ -157,12 +167,12 @@ def compare_review(y, video, pred, draws, seed, title="Paired comparisons on the
              "test paired accuracy and are unadjusted diagnostics, not the primary test.", "",
              "| First | Second | Δ macro-F1 | 95% video CI | permutation p | Holm p | McNemar n01/n10 | McNemar p |",
              "|---|---|---:|---:|---:|---:|---:|---:|"]
-    for t, adj in zip(tests, adjusted):
-        left, right, delta, lo, hi, pv, n01, n10, pmc = t
-        lines.append(f"| {'+'.join(left)} | {'+'.join(right)} | {delta:+.3f} | "
-                     f"[{lo:+.3f}, {hi:+.3f}] | {pv:.4f} | {adj:.4f} | "
-                     f"{n01}/{n10} | {pmc:.4f} |")
-    lines += ["", f"Holm-adjusted p < 0.05: {sum(p < 0.05 for p in adjusted)} of {len(tests)}.", ""]
+    for t in tests:
+        lines.append(f"| {t['first']} | {t['second']} | {t['delta']:+.3f} | "
+                     f"[{t['ci_low']:+.3f}, {t['ci_high']:+.3f}] | "
+                     f"{t['p_permutation']:.4f} | {t['p_holm']:.4f} | "
+                     f"{t['n01']}/{t['n10']} | {t['p_mcnemar']:.4f} |")
+    lines += ["", f"Holm-adjusted p < 0.05: {sum(t['p_holm'] < 0.05 for t in tests)} of {len(tests)}.", ""]
     return lines
 
 
@@ -185,7 +195,7 @@ def frozen_references(train_path, test_path, folds_path):
 
 
 def render(cv_path, review_path, draws=10000, seed=2026, counts_path=COUNTS,
-           train_path=DATA / "corpus_silver_train.csv", test_path=DATA / "corpus_ai_review_test.csv",
+           train_path=DATA / "corpus_silver_train.csv", test_path=DATA / "auxiliary_review/holdout.csv",
            folds_path=DATA / "folds_silver.json"):
     groups = load_groups(counts_path)
     cv_ref, review_ref = frozen_references(train_path, test_path, folds_path)
@@ -216,7 +226,7 @@ def render(cv_path, review_path, draws=10000, seed=2026, counts_path=COUNTS,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cv", type=Path, default=DATA / "predictions_sprint5_grouped_silver_cv.csv")
-    parser.add_argument("--review", type=Path, default=DATA / "predictions_sprint5_grouped_ai_review.csv")
+    parser.add_argument("--review", type=Path, default=DATA / "auxiliary_review/predictions.csv")
     parser.add_argument("--out", type=Path, default=ROOT / "reports/sprint5_comparison.md")
     parser.add_argument("--draws", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=2026)

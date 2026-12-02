@@ -1,11 +1,11 @@
-"""Train Sprint 3 baselines on silver labels; test on blind Codex AI review.
+"""Train on silver labels and evaluate on the video-disjoint human holdout.
 
-Train and test are disjoint by video_id. The test labels are from another AI
-reviewer, so these results are exploratory, not gold human performance.
+Use --test and --protocol blind_ai_review for the historical auxiliary review.
 """
 
 import argparse
 import csv
+import json
 from pathlib import Path
 
 from src.features.representations import REPRESENTATIONS
@@ -13,8 +13,16 @@ from src.models.run_cv import BASELINE_REPS, CLASSIFIERS
 
 ROOT = Path(__file__).resolve().parents[2]
 TRAIN = ROOT / "data" / "labeled" / "corpus_silver_train.csv"
-TEST = ROOT / "data" / "labeled" / "corpus_ai_review_test.csv"
-OUT = ROOT / "data" / "labeled" / "predictions_ai_review.csv"
+TEST = ROOT / "data/labeled/human_review/holdout.csv"
+OUT = ROOT / "data/labeled/human_review/predictions.csv"
+DEFAULT_PROTOCOL = 'human_review'
+if (ROOT / 'data/labeled/active_experiment.json').exists():
+    active = json.loads((ROOT / 'data/labeled/active_experiment.json').read_text(encoding='utf-8'))
+    if active['version'] == 'human_v2':
+        TRAIN = ROOT / 'data/labeled/human_v2/train.csv'
+        TEST = ROOT / 'data/labeled/human_v2/holdout.csv'
+        OUT = ROOT / 'data/interim/rerun/human_v2_predictions.csv'
+        DEFAULT_PROTOCOL = 'human_v2'
 
 
 def load(path):
@@ -27,13 +35,21 @@ def main():
     p.add_argument("--train", type=Path, default=TRAIN)
     p.add_argument("--test", type=Path, default=TEST)
     p.add_argument("--out", type=Path, default=OUT)
-    p.add_argument("--fasttext-training-videos", action="store_true",
+    p.add_argument("--protocol", choices=["human_review", "human_v2", "blind_ai_review"],
+                   default=DEFAULT_PROTOCOL, help="source of test reference labels")
+    p.add_argument("--fasttext-training-videos", action=argparse.BooleanOptionalAction, default=True,
                    help="restrict fastText pretraining to videos in the supervised training set")
     p.add_argument("--reps", nargs="+", default=BASELINE_REPS,
                    choices=list(REPRESENTATIONS))
     p.add_argument("--clf", nargs="+", default=["logreg"],
                    choices=list(CLASSIFIERS))
     args = p.parse_args()
+    if args.test.resolve().parent.name == "auxiliary_review" and args.protocol != "blind_ai_review":
+        p.error("auxiliary_review requires --protocol blind_ai_review")
+    if args.test.resolve().parent.name == "human_review" and args.protocol != "human_review":
+        p.error("human_review requires --protocol human_review")
+    if args.test.resolve().parent.name == "human_v2" and args.protocol != "human_v2":
+        p.error("human_v2 requires --protocol human_v2")
     train, test = load(args.train), load(args.test)
     if not train or not test:
         raise SystemExit("Train and review test sets must both be nonempty")
@@ -74,7 +90,7 @@ def main():
                                 "n_tokens": row["n_tokens"],
                                 "representation": rep_name,
                                 "classifier": clf_name,
-                                "fold": "blind_ai_review"})
+                                "fold": args.protocol})
             print(f"{rep_name} + {clf_name}: predicted {len(test)} reviewed comments")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w", encoding="utf-8-sig", newline="") as f:

@@ -1,0 +1,10 @@
+# Preserve the exact bytes used by the frozen dataset fingerprints.
+data/labeled/** -text whitespace=cr-at-eol
+
+# Keep source files recorded in the expansion provenance stable across platforms.
+src/features/representations.py text eol=lf
+src/models/run_cv.py text eol=lf
+src/annotate/expand.py text eol=lf
+
+*.md text eol=lf
+*.ipynb text eol=lf
