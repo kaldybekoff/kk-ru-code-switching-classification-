@@ -7,6 +7,8 @@ import os
 from pathlib import Path
 
 COMMANDS = {
+    'train-reviewed': ('src.models.run_reviewed', 'Reproduce the reviewed 11k experiment with the preserved human holdout'),
+    'review-expansion': ('src.annotate.review_expansion', 'Record user-confirmed human review of the model-assisted extension'),
     'expand': ('src.annotate.expand', 'Automatically label new comments using the manually trained model'),
     'import-manual': ('src.annotate.import_manual', 'Import the completed manual queue and freeze human_v2'),
     'annotate': ('src.annotate.xlmr_silver', 'Generate automatic labels for the 1,000-comment project sample'),

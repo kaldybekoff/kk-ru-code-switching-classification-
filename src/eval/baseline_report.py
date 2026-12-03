@@ -68,11 +68,11 @@ def render(path, protocol="cv", title="Sprint 3 baseline results", counts_path=N
                  "human-gold accuracy or human inter-annotator agreement. "
                  "An alternate annotation model was inspected on this review "
                  "before final model selection, so these scores are exploratory.")
-    elif protocol in ("human_review", "human_v2"):
+    elif protocol in ("human_review", "human_v2", "reviewed_v3"):
         if {r['fold'] for r in rows} != {protocol}:
             raise ValueError(f"Human review report requires {protocol} predictions")
         scope = (f"Video-disjoint human review: **{len(reference)} comments**, annotated "
-                 "by one person. " + ("Training uses human labels. " if protocol == 'human_v2'
+                 "by one person. " + ("Training uses human labels. " if protocol in ('human_v2', 'reviewed_v3')
                                        else "Training uses automatic silver labels. ") +
                  "This is a single-annotator evaluation.")
     else:
@@ -122,7 +122,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--pred", type=Path, default=PRED)
     p.add_argument("--out", type=Path, default=OUT)
-    p.add_argument("--protocol", choices=["cv", "human_review", "human_v2", "blind_ai_review"], default="cv")
+    p.add_argument("--protocol", choices=["cv", "human_review", "human_v2", "reviewed_v3", "blind_ai_review"], default="cv")
     p.add_argument("--title", default="Sprint 3 baseline results")
     p.add_argument("--density-counts", type=Path, help="use eligible groups from frozen kk/ru word counts")
     args = p.parse_args()

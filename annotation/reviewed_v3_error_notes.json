@@ -1,0 +1,21 @@
+{
+  "version": "reviewed_v3",
+  "system": "tfidf_char+logreg",
+  "selection": "First 12 errors sorted by comment_id, fixed before examining the comments",
+  "reviewer": "assistant",
+  "scope": "Qualitative observations, not independent annotation or prevalence estimates; gold labels remain unchanged",
+  "cases": [
+    {"comment_id":"Ugw13X-QCSdS54TQ2iF4AaABAg","gold":"pos","pred":"neg","pattern":"Negation and informal spelling","observation":"Praises past good deeds and says they should not be denied. Negation co-occurs with a positive judgment."},
+    {"comment_id":"Ugw1Au8Up1-f0wub-Jp4AaABAg","gold":"neg","pred":"neu","pattern":"Sports slang and language mixing","observation":"Criticizes a player using figurative language, bench slang and mixed Kazakh/Russian phrases about mistakes and conceded goals."},
+    {"comment_id":"Ugw1HxwkEW4zhk-t4Ix4AaABAg","gold":"pos","pred":"neg","pattern":"Long praise with rhetorical negation","observation":"Repeated praise, positive imagery and emojis coexist with phrases of the form not just and not only."},
+    {"comment_id":"Ugw2t2r0FJDyDZKglmV4AaABAg","gold":"neu","pred":"pos","pattern":"Suggestion rather than an explicit sentiment","observation":"Suggests inviting medical and security workers to the podcast. The reference treats this invitation as neutral."},
+    {"comment_id":"Ugw8iEMdZPkkHoYppfN4AaABAg","gold":"pos","pred":"neu","pattern":"Humorous comparison and emoji","observation":"Compares clothing to Elton John with laughing emojis. Positive versus neutral interpretation depends on the intended humor."},
+    {"comment_id":"UgwDD2Jrisr5ZhA4K5l4AaABAg","gold":"pos","pred":"neu","pattern":"Mixed targets and language mixing","observation":"Supports Kanat while criticizing another person's joke. Positive support and negative words about another target occur together."},
+    {"comment_id":"UgwJjIucwKTai4nhqgx4AaABAg","gold":"pos","pred":"neg","pattern":"Positive absence and informal expression","observation":"Praises the absence of advertising and interruptions and says listening is enjoyable. Negative constructions express a benefit."},
+    {"comment_id":"UgwK_pisJJnrEArCp_R4AaABAg","gold":"neu","pred":"neg","pattern":"Factual correction","observation":"Corrects a person's name using not. The correction has no explicit negative evaluation."},
+    {"comment_id":"UgwL4L4h2Ta_9S2Fewh4AaABAg","gold":"neu","pred":"neg","pattern":"Polite criticism and boundary ambiguity","observation":"Suggests speaking pure Kazakh, notes calques and softens the criticism with forgiveness. The neutral reference and negative prediction reflect an ambiguous boundary."},
+    {"comment_id":"UgwL_Gbuv2va4Lbz2it4AaABAg","gold":"neu","pred":"neg","pattern":"Question with emotional emoji","observation":"Asks why nobody knows the person's age, gives age 22 and adds a crying emoji. The reference treats the factual question as neutral."},
+    {"comment_id":"UgwMVMhD4rsX9CrpGQ94AaABAg","gold":"pos","pred":"neg","pattern":"Colloquial intensifier","observation":"Explicitly praises being well-read and pleasant to hear, followed by the colloquial intensifier zhest about the stories."},
+    {"comment_id":"UgwMgG0Co9K4UBB-XN14AaABAg","gold":"neu","pred":"pos","pattern":"Product comparison and label ambiguity","observation":"Says Samsung's camera is good relative to iPhone. The positive adjective explains the prediction, while the stored reference is neutral. This is a candidate for owner adjudication, not an automatic correction."}
+  ]
+}

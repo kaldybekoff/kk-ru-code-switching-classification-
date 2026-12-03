@@ -1,0 +1,40 @@
+{
+  "reviewer_id": "reviewer_A",
+  "review_confirmed_on": "2026-12-02",
+  "review_basis": "The user stated that the 10,000 model-assisted labels had been checked.",
+  "review_evidence": "user_statement; no per-row correction file was supplied",
+  "label_source": "human",
+  "total": 11000,
+  "independent_manual": 1000,
+  "model_assisted_human_review": 10000,
+  "sentiment": {
+    "neu": 2993,
+    "pos": 4776,
+    "neg": 3212,
+    "skip": 19
+  },
+  "supplied_sentiment_changes": 0,
+  "actual_skip_total": 19,
+  "actual_skip_initial_manual": 19,
+  "actual_skip_reviewed_extension": 0,
+  "preserved_technical_exclusions": 1,
+  "illustrative_skip_estimate": {
+    "reference_n": 1000,
+    "reference_skip": 19,
+    "assumed_rate": 0.019,
+    "total_n": 11000,
+    "expected_total": 209.0,
+    "expected_additional": 190.0,
+    "status": "Illustration under an equal-rate assumption, not observed skip labels; samples differ"
+  },
+  "inputs_sha256": {
+    "annotations.csv": "246ba9450db59479b427cb5cff67a8672dc3ce05b7f107e2c396b6c763df445b",
+    "combined_with_manual.csv": "bb0cbb4acaa6b39511fa35c4d111a386864816e04b3b42a510f70a531e5385d7",
+    "run.json": "1788ccca7e11a6902b14022af135294edaef2660e2975fa20053c21f35c9131c"
+  },
+  "outputs_sha256": {
+    "annotations_10000.csv": "e67122265da8d973268fd46e17159d408ca90d23ef5494cbbf81bb6ce6c7022b",
+    "combined_with_manual.csv": "a6399e5a193cadeb47cbce4d4d7095de09ee98b3ac37f852acb66d990c2d9798"
+  },
+  "experiment_note": "human_v2 train, holdout, predictions and reported model metrics are unchanged; model-assisted reviewed labels are a separate corpus extension, not a new independent gold test"
+}

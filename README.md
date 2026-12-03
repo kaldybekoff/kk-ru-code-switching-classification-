@@ -1,5 +1,12 @@
 # Kazakh–Russian Code-Switched Sentiment Classification
 
+**Human-label corpus: 11,000 comments, confirmed by the annotator.**
+[Clean dataset export](data/labeled/reviewed_11000/human_labels.csv) ·
+[Row-level skip audit](PROJECT_CONTEXT.md#source-reports-manual-corpus-and-skip-audit-md).
+The available file currently records 19 skips; the requested total of 219 needs
+identified row-level corrections. No labels were changed solely to meet a target.
+The current model comparison uses the original frozen human_v2 partitions.
+
 **Current experiment: human_v2. All 1,000 sampled comments were manually annotated by the user.**
 The initial 100 labels were combined with the completed blind queue of 900.
 Nineteen `skip` decisions and one pre-existing technical exclusion remain outside modeling.
@@ -20,9 +27,9 @@ is not statistically significant (Holm p = 1.000).
 | [04 · Training and demo](notebooks/04_training_and_demo.ipynb) | TF-IDF retraining, frozen-prediction checks and new comments |
 | [05 · Automatic expansion](notebooks/05_automatic_expansion.ipynb) | 10,000 automatic labels, provenance, confidence and the 11,000-row combined export |
 
-[Final report](reports/final_report.md) · [Error analysis](reports/error_analysis.md) ·
-[Manual annotation completion](reports/annotation_completion.md) ·
-[Project plan](PROJECT_PLAN.md) · [Defense notes](reports/defense_notes.md)
+[Final report](PROJECT_CONTEXT.md#source-reports-final-report-md) · [Error analysis](PROJECT_CONTEXT.md#source-reports-error-analysis-md) ·
+[Manual annotation completion](PROJECT_CONTEXT.md#source-reports-annotation-completion-md) ·
+[Project plan](PROJECT_CONTEXT.md#source-project-plan-md) · [Defense notes](PROJECT_CONTEXT.md#source-reports-defense-notes-md)
 
 ## Results using human labels
 
@@ -50,8 +57,10 @@ python -m venv .venv
 ./.venv/Scripts/python.exe -m src notebooks
 ./.venv/Scripts/python.exe -m src compare
 ./.venv/Scripts/python.exe -m src demo 'Керемет, өте қызықты шығарылым болды!'
-./.venv/Scripts/python.exe -m unittest discover -s tests -v
 ```
+
+Reports and historical tables are consolidated in [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).
+`notebooks` and `compare` regenerate the ignored `reports/` output directory.
 
 The notebooks run independently without raw/interim data, YouTube access or model
 caches. Select `.venv/Scripts/python.exe` as the kernel. Notebook 04 actually retrains
@@ -85,9 +94,8 @@ src/legacy/                         # historical pilot tools
 data/labeled/human_v2/              # current manual data, frozen partitions and predictions
 data/labeled/project_annotations.csv # all 1,000 manual decisions and label provenance
 data/labeled/expanded_10000/         # separate automatic extension and combined export
-reports/figures/                    # current slide-ready PNGs
-reports/tables/                     # current CSVs, tests and input hashes
-reports/history/silver_v1/          # previous experiment snapshots
+PROJECT_CONTEXT.md                 # consolidated reports, tables and experiment history
+presentation/                      # preserved final slide deck
 ```
 
 The former `corpus_silver*`, `folds_silver.json`, `human_review/` and `auxiliary_review/`
@@ -113,7 +121,7 @@ not change its evaluation metrics.
 
 [Combined 11,000-row export](data/labeled/expanded_10000/combined_with_manual.csv) ·
 [10,000 new labels](data/labeled/expanded_10000/annotations.csv) ·
-[Expansion report and limitations](reports/automatic_expansion.md) ·
+[Expansion report and limitations](PROJECT_CONTEXT.md#source-reports-automatic-expansion-md) ·
 [Notebook 05](notebooks/05_automatic_expansion.ipynb)
 
 All 49 holdout videos and original manual IDs are excluded. fastText + LR uses 735
@@ -125,3 +133,17 @@ model confidence under the stated diagnostic threshold.
 $env:PYTHONHASHSEED = '2026'
 ./.venv/Scripts/python.exe -u -m src expand --count 10000
 ```
+
+## Latest review status
+
+On 2 December 2026, the user confirmed reviewing the 10,000 model-generated labels.
+The [latest 11,000-row export](data/labeled/reviewed_11000/combined_with_manual.csv)
+uses `label_source=human` while distinguishing **1,000 independent manual decisions**
+from **10,000 model-assisted human-reviewed decisions**. Original model provenance
+and probabilities are retained; the original automatic files remain reproducible.
+[Review record and skip counts](PROJECT_CONTEXT.md#source-reports-reviewed-expansion-md).
+
+There are **19 actual skips**, plus one separate technical exclusion. No extra skip
+labels have been supplied for the reviewed extension. A rate-based estimate of 209
+total skips is illustrative, not an observed label count. Current human_v2 model
+training, the holdout and performance metrics remain unchanged by this review record.

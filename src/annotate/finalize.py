@@ -96,7 +96,7 @@ def main():
     parser.add_argument('--report', type=Path, default=ROOT / 'reports/annotation_completion.md')
     args = parser.parse_args()
     active = DATA / 'active_experiment.json'
-    if active.exists() and json.loads(active.read_text(encoding='utf-8'))['version'] == 'human_v2':
+    if active.exists() and json.loads(active.read_text(encoding='utf-8'))['version'] in ('human_v2', 'reviewed_v3'):
         raise SystemExit('The human corpus is complete. Automatic finalization is historical and '
                          'must not replace human_v2. Use python -m src import-manual for manual inputs.')
     sheets, issues = load_sheets(sorted(p for p in BATCHES.glob('*.csv')

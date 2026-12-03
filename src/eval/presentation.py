@@ -67,7 +67,7 @@ def load_experiment(version=None):
         version = json.loads(active.read_text(encoding='utf-8'))['version'] if active.exists() else 'silver_v1'
     if version == 'silver_v1':
         return load_legacy_experiment()
-    if version != 'human_v2':
+    if version not in ('human_v2', 'reviewed_v3'):
         raise ValueError(f'Unknown experiment version: {version}')
     directory = DATA / version
     metadata = json.loads((directory / 'experiment.json').read_text(encoding='utf-8'))
@@ -97,7 +97,7 @@ def load_experiment(version=None):
     def signature(source, protocol):
         return {cid: (r['sentiment'], r['density'], protocol(cid), r['video_id'], int(r['n_tokens']))
                 for cid, r in source.items()}
-    expected = signature(test, lambda cid: 'human_v2')
+    expected = signature(test, lambda cid: version)
     cv_expected = signature(train, lambda cid: fold_of[cid])
     counts_path = directory / 'density_word_counts.csv'
     groups = load_groups(counts_path)
@@ -106,7 +106,7 @@ def load_experiment(version=None):
     ids = sorted(test)
     paths = [directory / name for name in ['annotations.csv', 'corpus.csv', 'train.csv', 'holdout.csv',
              'folds.json', 'density_word_counts.csv', 'predictions.csv', 'predictions_cv.csv', 'experiment.json']]
-    return dict(version=version, protocol='human_v2', directory=directory, counts_path=counts_path,
+    return dict(version=version, protocol=version, directory=directory, counts_path=counts_path,
                 paths=paths, metadata=metadata, corpus=corpus, split=split,
                 train=train, test=test, annotations=annotations, ids=ids, y=y, videos=videos,
                 predictions=predictions, lengths=lengths,
@@ -270,9 +270,9 @@ def render_error_report(experiment, result=None):
     from sklearn.metrics import confusion_matrix
     metrics = result['metrics'] if result else metric_rows(experiment)
     y, predictions = experiment['y'], experiment['predictions']
-    lines = ['# Model and error analysis · human_v2', '',
+    lines = [f"# Model and error analysis - {experiment['version']}", '',
              f"Main test: {len(y)} human annotations from {len(set(experiment['videos']))} videos. "
-             'Training also uses human labels from the same annotator.', '',
+             'Training uses reviewed labels, including model-assisted human review, from the same annotator.', '',
              '| Representation | Classifier | Macro-F1 | Errors | Negative examples recognized |',
              '|---|---|---:|---:|---:|']
     for row in metrics:
@@ -310,7 +310,7 @@ def render_error_report(experiment, result=None):
     for i, cid in errors[:12]:
         text = experiment['test'][cid]['text'].replace('|', '\\|').replace('\n', ' ')[:230]
         lines.append(f"| {i + 1} | {y[i]} | {pred[i]} | {text} |")
-    lines += ['', '[Full metrics and statistical tests](final_report.md) · [All errors](tables/reviewed_errors.csv)', '']
+    lines += ['', '[Full metrics and statistical tests](../PROJECT_CONTEXT.md#source-reports-final-report-md) · [All errors](tables/reviewed_errors.csv)', '']
     return '\n'.join(lines)
 
 

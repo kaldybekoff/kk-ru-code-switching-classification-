@@ -18,11 +18,11 @@ OUT = ROOT / "data/labeled/human_review/predictions.csv"
 DEFAULT_PROTOCOL = 'human_review'
 if (ROOT / 'data/labeled/active_experiment.json').exists():
     active = json.loads((ROOT / 'data/labeled/active_experiment.json').read_text(encoding='utf-8'))
-    if active['version'] == 'human_v2':
-        TRAIN = ROOT / 'data/labeled/human_v2/train.csv'
-        TEST = ROOT / 'data/labeled/human_v2/holdout.csv'
-        OUT = ROOT / 'data/interim/rerun/human_v2_predictions.csv'
-        DEFAULT_PROTOCOL = 'human_v2'
+    if active['version'] in ('human_v2', 'reviewed_v3'):
+        TRAIN = ROOT / f"data/labeled/{active['version']}/train.csv"
+        TEST = ROOT / f"data/labeled/{active['version']}/holdout.csv"
+        OUT = ROOT / f"data/interim/rerun/{active['version']}_predictions.csv"
+        DEFAULT_PROTOCOL = active['version']
 
 
 def load(path):
@@ -35,7 +35,7 @@ def main():
     p.add_argument("--train", type=Path, default=TRAIN)
     p.add_argument("--test", type=Path, default=TEST)
     p.add_argument("--out", type=Path, default=OUT)
-    p.add_argument("--protocol", choices=["human_review", "human_v2", "blind_ai_review"],
+    p.add_argument("--protocol", choices=["human_review", "human_v2", "reviewed_v3", "blind_ai_review"],
                    default=DEFAULT_PROTOCOL, help="source of test reference labels")
     p.add_argument("--fasttext-training-videos", action=argparse.BooleanOptionalAction, default=True,
                    help="restrict fastText pretraining to videos in the supervised training set")
@@ -50,6 +50,8 @@ def main():
         p.error("human_review requires --protocol human_review")
     if args.test.resolve().parent.name == "human_v2" and args.protocol != "human_v2":
         p.error("human_v2 requires --protocol human_v2")
+    if args.test.resolve().parent.name == "reviewed_v3" and args.protocol != "reviewed_v3":
+        p.error("reviewed_v3 requires --protocol reviewed_v3")
     train, test = load(args.train), load(args.test)
     if not train or not test:
         raise SystemExit("Train and review test sets must both be nonempty")
@@ -64,7 +66,7 @@ def main():
             raise SystemExit(f"Duplicate comment IDs in {name}")
         if any(not r.get("video_id", "").strip() or not r.get("text", "").strip() or
                r.get("sentiment") not in ("pos", "neg", "neu") or
-               r.get("density") not in ("mono", "low", "med", "high")
+               r.get("density") not in ("mono", "low", "med", "high", "unknown")
                for r in rows):
             raise SystemExit(f"Invalid text, sentiment, or density in {name}")
     train_text = [r["text"] for r in train]

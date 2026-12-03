@@ -55,7 +55,7 @@ def group_table(y, video, groups, predictions):
 def render():
     from src.eval.presentation import load_experiment, render_error_report
     experiment = load_experiment()
-    if experiment['version'] == 'human_v2':
+    if experiment['version'] in ('human_v2', 'reviewed_v3'):
         return render_error_report(experiment)
     human, ai = references()
     rows = holdout(human, ai)
@@ -137,5 +137,6 @@ def render():
 if __name__ == "__main__":
     if (ROOT / 'data/labeled/active_experiment.json').exists():
         OUT = ROOT / 'reports/error_analysis.md'
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(render(), encoding="utf-8")
     print(OUT)

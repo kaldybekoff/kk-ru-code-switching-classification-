@@ -1,6 +1,8 @@
+> Current update (2 December 2026): reviewed_v3 uses 11,000 reviewed decisions, 10,980 usable rows, 10,735 training rows and the preserved 245-row independent manual holdout. The original 1,000 decisions and 10,000 model-assisted human-reviewed decisions retain separate provenance. See the root README and PROJECT_CONTEXT.md for current results. Earlier procedures and generation records below describe their original versions. Human-human agreement remains unmeasured.
+
 # Sampling design — Sprint 2
 
-The decision deferred in Sprint 1 (`reports/research_report.md`, Part II): **stratified sampling with a
+The decision deferred in Sprint 1 (`PROJECT_CONTEXT.md#source-reports-research-report-md`, Part II): **stratified sampling with a
 documented target distribution, or uniform sampling with a much larger corpus.**
 
 This document is the answer, and the numbers behind it. It is written to be pasted into

@@ -1,0 +1,31 @@
+{
+  "version": "reviewed_v3",
+  "protocol": "reviewed_v3",
+  "total": 11000,
+  "usable": 10980,
+  "skipped": 19,
+  "scope_excluded": 1,
+  "train_n": 10735,
+  "test_n": 245,
+  "train_videos": 147,
+  "test_videos": 49,
+  "sentiments": {
+    "neu": 2993,
+    "pos": 4776,
+    "neg": 3212,
+    "skip": 19
+  },
+  "source_sha256": "a6399e5a193cadeb47cbce4d4d7095de09ee98b3ac37f852acb66d990c2d9798",
+  "independent_manual": 1000,
+  "model_assisted_human_review": 10000,
+  "selection": "Preserved human_v2 holdout and video-to-CV-fold assignments; extension added to training videos only",
+  "inference_scope": "Retrospective reused human holdout; CV is descriptive and affected by pre-fold teacher provenance",
+  "files_sha256": {
+    "annotations.csv": "cf22ae7f53a85fe79c773f8344f7571022eef3738237dc6d62fe72b98d5ca40f",
+    "corpus.csv": "6733b3c0709a3550308869c95f144af39efee98eca413bb36733547d1adc9950",
+    "density_word_counts.csv": "7b0ef08b7546c60467e01fbbd2c906b1df6b534c05e61fea85891554af86f462",
+    "folds.json": "6f58b79783af1217020d54532a526235c22ae314b3a94f5d4c199e884ca47c5b",
+    "holdout.csv": "c24864e8701e523df2f2912e7e9a06a86f69917a678a58ab43e8d1dcaec78ff6",
+    "train.csv": "0c070f37d6119dff767bee88a5b40ae4ff945838cc059731057d63ec3b39ec84"
+  }
+}

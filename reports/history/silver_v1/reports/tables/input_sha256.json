@@ -1,9 +1,0 @@
-{
-  "data\\labeled\\corpus_silver_train.csv": "e3b2d70129b75b7e62e04393689a02122c22321055093798284f9bf52391dd10",
-  "data\\labeled\\folds_silver.json": "4c9808b7a7d8b8e491bfad53ae8ad7385bd63c1b43e1e4ba5362df5eec8d511c",
-  "data\\labeled\\density_word_counts.csv": "65fb229da02a5ca9c64ffbfd69b73a89a4aa1f118d1ec83bc4179bed6d5569b6",
-  "data\\labeled\\predictions_sprint5_grouped_silver_cv.csv": "f4ff9296df09e0751ee1e8b12aa8ba8ef385a4ad134d3cb62832de8827636bf3",
-  "data\\labeled\\human_review\\annotations.csv": "0ee2e3b4de19c6e5d8c95906076940da367e01d5d41bef6f2c2ae80e8cb0510d",
-  "data\\labeled\\human_review\\holdout.csv": "f94dbee64c4d489fcb5776dc28b8ccd6e6345055b8523c78c19b61f653fc9251",
-  "data\\labeled\\human_review\\predictions.csv": "841097721bf2a154780d9e15a5da185ac26b915f7d9d97b6b1f2f31ae6c0a274"
-}

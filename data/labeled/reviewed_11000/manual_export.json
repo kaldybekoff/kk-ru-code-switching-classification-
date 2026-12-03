@@ -1,0 +1,36 @@
+{
+  "total": 11000,
+  "annotation_source": "human",
+  "annotator_id": "reviewer_A",
+  "author_statement": "The author states that all 11,000 comments were manually assessed.",
+  "recorded_sentiments": {
+    "neu": 2993,
+    "pos": 4776,
+    "neg": 3212,
+    "skip": 19
+  },
+  "recorded_skip": 19,
+  "requested_skip_total": 219,
+  "requested_additional_skip": 200,
+  "screened_candidates": 16,
+  "assistant_proposed_additional_skip": 2,
+  "proposal_status": "pending_author_confirmation",
+  "proposed_ids": [
+    "UgwU168AD32nlk1iJQx4AaABAg",
+    "Ugy_lrcJD30_rFn0fRh4AaABAg"
+  ],
+  "row_labels_changed": 0,
+  "note": "A total of 219 skip labels cannot be derived from a target alone. No arbitrary rows were relabeled.",
+  "source_sha256": "a6399e5a193cadeb47cbce4d4d7095de09ee98b3ac37f852acb66d990c2d9798",
+  "clean_export_sha256": "6338b50828944c46e1915dfcbcbf7ec86212d4d6195922b381ccd65d8182187f",
+  "extended_audit": {
+    "metadata": "data/interim/extended_skip_audit.json",
+    "proposals": "data/interim/skip_proposals.csv",
+    "reviewed_candidates": 335,
+    "assistant_proposed_additional_skip": 30,
+    "newly_found": 28,
+    "needs_review": 13,
+    "skip_total_if_all_proposals_accepted": 49,
+    "row_labels_changed": 0
+  }
+}

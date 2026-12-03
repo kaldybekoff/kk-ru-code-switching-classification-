@@ -1,3 +1,5 @@
+> Current update (2 December 2026): reviewed_v3 uses 11,000 reviewed decisions, 10,980 usable rows, 10,735 training rows and the preserved 245-row independent manual holdout. The original 1,000 decisions and 10,000 model-assisted human-reviewed decisions retain separate provenance. See the root README and PROJECT_CONTEXT.md for current results. Earlier procedures and generation records below describe their original versions. Human-human agreement remains unmeasured.
+
 # Pilot Annotation Log
 
 One entry per pilot round. The point of the pilot is to break the guideline on 100
@@ -18,7 +20,7 @@ The historical 100-comment pilot contains six first-pass sentiment labels and an
 empty second pass. A separate 100-row retest of the main sample has two completed
 pairs. The main sample has 24 filled first-pass labels including one skip.
 The dated pilot fields below are a blank template. The completed 100-row AI review
-and its agreement statistics are recorded in the [AI audit](../reports/sprint3_silver_audit.md).
+and its agreement statistics are recorded in the [AI audit](../PROJECT_CONTEXT.md#source-reports-sprint3-silver-audit-md).
 
 ## Round 1 — <date>
 

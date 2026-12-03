@@ -1,3 +1,5 @@
+> Current update (2 December 2026): reviewed_v3 uses 11,000 reviewed decisions, 10,980 usable rows, 10,735 training rows and the preserved 245-row independent manual holdout. The original 1,000 decisions and 10,000 model-assisted human-reviewed decisions retain separate provenance. See the root README and PROJECT_CONTEXT.md for current results. Earlier procedures and generation records below describe their original versions. Human-human agreement remains unmeasured.
+
 # Research Framing
 
 Sprint 1 (weeks 1–2) · Yeskendir Kaldybek
@@ -5,7 +7,7 @@ This document records the original Sprint 1 design and the implemented hypothesi
 The final protocol uses seed 2026, video-grouped folds and a held-out evaluation.
 Its primary paired test is a video-level permutation of macro-F1.
 Per-item prediction CSVs retain all fold assignments.
-[Implemented protocol and results](../reports/final_report.md)
+[Implemented protocol and results](../PROJECT_CONTEXT.md#source-reports-final-report-md)
 
 ---
 
@@ -30,7 +32,7 @@ code-switch density?
 H2 is the interesting claim — H1 alone would just replicate known results. The
 contribution is a density-stratified comparison on informal YouTube comments. Existing
 Kazakh–Russian sentiment and language-identification resources are discussed in the
-[literature review](../reports/research_report.md).
+[literature review](../PROJECT_CONTEXT.md#source-reports-research-report-md).
 
 ## 3. Classification task — decided
 

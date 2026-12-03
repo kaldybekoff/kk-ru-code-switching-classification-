@@ -39,7 +39,7 @@ def read_grid(path, expected=None, groups=None):
         if key[0] not in REPS or key[1] not in CLFS or cid in systems[key]:
             raise ValueError(f"{path}: unexpected system or duplicate prediction")
         if (row["gold"] not in LABELS or row["pred"] not in LABELS
-                or row["density"] not in BUCKETS or not row["video_id"]):
+                or row["density"] not in BUCKETS + ["unknown"] or not row["video_id"]):
             raise ValueError(f"{path}: invalid label, density, or video ID")
         systems[key][cid] = row
     if set(systems) != {(r, c) for r in REPS for c in CLFS}:

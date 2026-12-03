@@ -55,7 +55,7 @@ def validate_inputs(rows, split):
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate comment_id in labeled corpus")
     if not rows or any(r.get("sentiment") not in ("pos", "neg", "neu") or
-                       r.get("density") not in ("mono", "low", "med", "high") or
+                       r.get("density") not in ("mono", "low", "med", "high", "unknown") or
                        not r.get("video_id", "").strip() or
                        not r.get("text", "").strip() for r in rows):
         raise ValueError("Corpus contains missing or invalid video/text/sentiment/density")

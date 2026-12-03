@@ -1,3 +1,5 @@
+> Current update (3 December 2026): reviewed_v3 uses 11,000 reviewed decisions, 10,980 usable rows, 10,735 training rows and the preserved 245-row independent manual holdout. The original 1,000 decisions and 10,000 model-assisted human-reviewed decisions retain separate provenance. See the root README and PROJECT_CONTEXT.md for current results. Earlier procedures and generation records below describe their original versions. Human-human agreement remains unmeasured.
+
 # Current evaluation data · human_v2
 
 `active_experiment.json` selects `human_v2` for presentation and default model commands.
@@ -19,7 +21,7 @@ Nineteen skips and one pre-existing technical exclusion leave 980 modeling rows.
 
 The original `human_review/` (100 decisions), `auxiliary_review/`, silver corpora,
 silver folds and old predictions remain historical artifacts. Do not mix their
-scores with human_v2. Previous presentation exports are under `reports/history/silver_v1/`.
+scores with human_v2. Previous report texts and tables are consolidated in `PROJECT_CONTEXT.md`.
 Sentiment is human; word-language and density measurements remain automatic.
 
 ## Automatic extension
@@ -30,3 +32,12 @@ not human annotations. `combined_with_manual.csv` joins them with the original
 `run.json` binds predictions to source/code/package hashes, sampling and the
 unchanged holdout check. All 49 holdout videos and all manual IDs are excluded
 from the added sample. Automatic rows are outside the current experiment.
+
+## User-confirmed extension review
+
+The user confirmed checking the 10,000 model-generated labels on 2 December 2026.
+The current reviewed export contains 11,000 human decisions with separate methods:
+1,000 independently manual and 10,000 model-assisted and human-reviewed. Original
+model provenance is retained. There are 19 actual skips and one separate technical
+exclusion; no additional skip labels were supplied. The human_v2 experiment and
+its performance metrics are unchanged. [Review record](../../PROJECT_CONTEXT.md#source-reports-reviewed-expansion-md).
