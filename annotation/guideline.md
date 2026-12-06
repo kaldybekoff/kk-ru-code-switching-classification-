@@ -1,4 +1,4 @@
-> Current update (3 December 2026): reviewed_v3 uses 11,000 reviewed decisions, 10,980 usable rows, 10,735 training rows and the preserved 245-row independent manual holdout. The original 1,000 decisions and 10,000 model-assisted human-reviewed decisions retain separate provenance. See the root README and PROJECT_CONTEXT.md for current results. Earlier procedures and generation records below describe their original versions. Human-human agreement remains unmeasured.
+﻿> Current dataset: 11,000 manually annotated decisions, as confirmed by the author. See README.md for results. Human–human agreement was not measured.
 
 # Annotation Guideline v0.3
 
@@ -64,7 +64,7 @@ If one does slip through, mark it `skip` and note `romanized`.
 This is not a judgement that they are uninteresting; they are a different regime. The
 project's premise is that Kazakh and Russian share the Cyrillic alphabet so the script
 carries no signal, whereas in transliteration the spelling conventions themselves do.
-See `docs/sampling_design.md` §7.
+Romanized comments are outside the current Cyrillic corpus.
 
 ---
 

@@ -4,8 +4,8 @@
 !/.gitattributes
 !/.env.example
 !/README.md
-!/PROJECT_CONTEXT.md
 !/presentation/
+!/partner/
 !/requirements*.txt
 !/src/
 !/data/
@@ -16,7 +16,9 @@
 !/annotation/*.md
 !/annotation/reviewed_v3_error_notes.json
 /docs/*
-!/docs/*.md
+!/docs/final_sprint.md
+!/docs/final_report.md
+!/docs/sprint7_video_scripts.md
 /notebooks/*
 !/notebooks/*.ipynb
 !/notebooks/README.md

@@ -8,16 +8,11 @@ from pathlib import Path
 
 COMMANDS = {
     'train-reviewed': ('src.models.run_reviewed', 'Reproduce the reviewed 11k experiment with the preserved human holdout'),
-    'review-expansion': ('src.annotate.review_expansion', 'Record user-confirmed human review of the model-assisted extension'),
-    'expand': ('src.annotate.expand', 'Automatically label new comments using the manually trained model'),
-    'import-manual': ('src.annotate.import_manual', 'Import the completed manual queue and freeze human_v2'),
-    'annotate': ('src.annotate.xlmr_silver', 'Generate automatic labels for the 1,000-comment project sample'),
-    'finalize-annotations': ('src.annotate.finalize', 'Merge the manual reference with automatic project labels'),
     'notebooks': (None, 'Execute all presentation notebooks with this Python environment'),
     'compare': ('src.eval.presentation', 'Recompute presentation tables, chart and paired tests'),
-    'errors': ('src.eval.error_analysis', 'Rebuild the detailed error report (local audit inputs required)'),
-    'review': ('src.eval.human_review', 'Rebuild the historical original 100-comment audit'),
     'demo': ('src.models.demo_sentiment', 'Predict sentiment for a quoted comment'),
+    'combined': ('src.models.combined', 'Predict sentiment and screen code switching'),
+    'combined-report': ('src.eval.combined_analysis', 'Summarize sentiment results by code-switch screen'),
     'train': ('src.models.run_review_holdout', 'Train and evaluate on the human holdout'),
     'cv': ('src.models.run_cv', 'Run cross-validation on explicitly supplied frozen splits'),
 }

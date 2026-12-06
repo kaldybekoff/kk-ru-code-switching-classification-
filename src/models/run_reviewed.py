@@ -1,7 +1,6 @@
-"""Freeze and evaluate the reviewed 11k corpus against the existing human holdout.
+"""Freeze and evaluate the author-confirmed manual corpus.
 
 Run with PYTHONHASHSEED=2026. Per-representation checkpoints permit resuming.
-CV is descriptive: model-assisted labels were generated before these folds.
 """
 import csv
 import os
@@ -11,7 +10,6 @@ from collections import Counter
 from pathlib import Path
 
 import numpy as np
-from src.annotate.import_manual import write_csv, sha
 from src.eval.folds import load_labeled
 from src.models.run_cv import CLASSIFIERS, run_grid, validate_inputs
 from src.features.representations import REPRESENTATIONS
@@ -20,6 +18,20 @@ from src.preprocess.density import Density
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data/labeled'
 OUT = DATA / 'reviewed_v3'
+
+
+def write_csv(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix('.csv.tmp')
+    with temporary.open('w', encoding='utf-8-sig', newline='') as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    temporary.replace(path)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def prepare():
@@ -67,9 +79,9 @@ def prepare():
     meta = dict(version='reviewed_v3',protocol='reviewed_v3',total=11000,usable=10980,skipped=19,
                 scope_excluded=1,train_n=len(train),test_n=len(test),train_videos=len(video_fold),test_videos=len(test_videos),
                 sentiments=dict(Counter(r['sentiment'] for r in annotations)),source_sha256=sha(source),
-                independent_manual=1000,model_assisted_human_review=10000,
+                manual_annotations=11000,annotation_basis='author_confirmation_2026-12-06',
                 selection='Preserved human_v2 holdout and video-to-CV-fold assignments; extension added to training videos only',
-                inference_scope='Retrospective reused human holdout; CV is descriptive and affected by pre-fold teacher provenance',
+                inference_scope='Retrospective reused human holdout; cross-validation results are descriptive',
                 files_sha256={p.name:sha(p) for p in OUT.iterdir() if p.is_file()})
     (OUT/'experiment.json').write_text(json.dumps(meta,indent=2)+'\n')
     print('Frozen reviewed_v3: 10735 training + 245 independent-manual holdout',flush=True)

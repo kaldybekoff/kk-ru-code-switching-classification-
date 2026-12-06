@@ -1,4 +1,4 @@
-"""Freeze the cross-validation splits once, and never regenerate them.
+﻿"""Freeze the cross-validation splits once, and never regenerate them.
 
     python -m src.eval.folds                    # create data/labeled/folds.json
     python -m src.eval.folds --show             # describe the existing splits
@@ -46,7 +46,7 @@ if (ROOT / 'data/labeled/active_experiment.json').exists():
 def load_labeled(path=LABELED):
     if not path.exists():
         raise SystemExit(
-            "{} not found.\nRun: python -m src.preprocess.merge_annotations "
+            "{} not found.\nProvide an existing labeled corpus CSV. "
             "data/interim/batches/*.csv".format(path))
     with open(path, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))

@@ -1,0 +1,25 @@
+{
+  "scope": "245-comment video-disjoint sentiment holdout",
+  "sentiment_model": "word TF-IDF + logistic regression",
+  "code_switch_method": "Dilnaz heuristic pre-annotation; not validated gold labels",
+  "groups": [
+    {
+      "code_switch_screen": "NO",
+      "n": 139,
+      "sentiment_accuracy": 0.655,
+      "sentiment_macro_f1": 0.634
+    },
+    {
+      "code_switch_screen": "UNCLEAR",
+      "n": 11,
+      "sentiment_accuracy": 0.545,
+      "sentiment_macro_f1": 0.562
+    },
+    {
+      "code_switch_screen": "YES",
+      "n": 95,
+      "sentiment_accuracy": 0.547,
+      "sentiment_macro_f1": 0.54
+    }
+  ]
+}

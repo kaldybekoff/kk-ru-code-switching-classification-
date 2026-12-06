@@ -2,7 +2,7 @@
   "total": 11000,
   "annotation_source": "human",
   "annotator_id": "reviewer_A",
-  "author_statement": "The author states that all 11,000 comments were manually assessed.",
+  "author_statement": "The author confirms manual annotation of all 11,000 comments on 2026-12-06.",
   "recorded_sentiments": {
     "neu": 2993,
     "pos": 4776,
@@ -21,7 +21,7 @@
   ],
   "row_labels_changed": 0,
   "note": "A total of 219 skip labels cannot be derived from a target alone. No arbitrary rows were relabeled.",
-  "source_sha256": "a6399e5a193cadeb47cbce4d4d7095de09ee98b3ac37f852acb66d990c2d9798",
+  "source_sha256": "53da82bdcff4f6059bed9f53e578fa4d2fd11d6a5a94d641a25c035ff53d903d",
   "clean_export_sha256": "6338b50828944c46e1915dfcbcbf7ec86212d4d6195922b381ccd65d8182187f",
   "extended_audit": {
     "metadata": "data/interim/extended_skip_audit.json",

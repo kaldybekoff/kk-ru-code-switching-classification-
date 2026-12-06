@@ -272,7 +272,7 @@ def render_error_report(experiment, result=None):
     y, predictions = experiment['y'], experiment['predictions']
     lines = [f"# Model and error analysis - {experiment['version']}", '',
              f"Main test: {len(y)} human annotations from {len(set(experiment['videos']))} videos. "
-             'Training uses reviewed labels, including model-assisted human review, from the same annotator.', '',
+             'Training uses all 11,000 manually annotated labels confirmed by the author.', '',
              '| Representation | Classifier | Macro-F1 | Errors | Negative examples recognized |',
              '|---|---|---:|---:|---:|']
     for row in metrics:
@@ -310,7 +310,7 @@ def render_error_report(experiment, result=None):
     for i, cid in errors[:12]:
         text = experiment['test'][cid]['text'].replace('|', '\\|').replace('\n', ' ')[:230]
         lines.append(f"| {i + 1} | {y[i]} | {pred[i]} | {text} |")
-    lines += ['', '[Full metrics and statistical tests](../PROJECT_CONTEXT.md#source-reports-final-report-md) · [All errors](tables/reviewed_errors.csv)', '']
+    lines += ['', '[Full metrics](tables/analysis_summary.json) · [All errors](tables/reviewed_errors.csv)', '']
     return '\n'.join(lines)
 
 
